@@ -293,12 +293,12 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
       </section>
 
       {/* Right-Side Full-Height Hero Background Portrait (Static, Permanently Anchored) */}
-      <div className="relative w-full h-[380px] sm:h-[460px] md:h-auto md:absolute md:inset-y-0 md:right-0 md:w-[52%] lg:w-[55%] z-[1] overflow-hidden bg-hero-bg">
+      <div className="relative w-full md:h-auto md:absolute md:inset-y-0 md:right-0 md:w-[52%] lg:w-[55%] z-[1] overflow-hidden bg-hero-bg">
         <SafeImage
           src={PORTFOLIO_IMAGES.heroPortrait}
           alt="Mohit Sapkal — Data Analyst and Business Analyst"
           eager
-          className="block w-full h-full object-cover object-[center_15%]"
+          className="block w-full h-auto md:h-full object-contain md:object-cover object-top md:object-[center_15%]"
           fallbackTitle="Mohit Sapkal"
           fallbackSubtitle="Data Analyst & Business Analyst"
           darkFallback
@@ -311,11 +311,11 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-hero-bg/50 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-12 md:h-16 bg-gradient-to-b from-hero-bg/45 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-hero-bg via-hero-bg/30 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 md:h-1/4 bg-gradient-to-t from-hero-bg via-hero-bg/25 to-transparent"
         />
 
         {/* Floating Social Rail */}

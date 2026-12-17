@@ -112,7 +112,7 @@ export function AboutSection() {
             <SafeImage
               src={PORTFOLIO_IMAGES.aboutPortrait}
               alt="Mohit Sapkal — Data Analyst and Business Analyst"
-              className="w-full aspect-[4/4] sm:aspect-[3/4] object-cover object-top transition-transform duration-700 ease-surface-enter group-hover:scale-[1.03]"
+              className="w-full h-auto sm:aspect-[3/4] object-cover object-top transition-transform duration-700 ease-surface-enter group-hover:scale-[1.03]"
               fallbackTitle="Mohit Sapkal"
               fallbackSubtitle="B.Tech AI & Data Science"
             />
