@@ -56,7 +56,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
   return (
     <div
       id="home"
-      className="relative bg-hero-bg text-on-hero overflow-x-clip lg:min-h-[min(100vh,920px)] lg:flex lg:flex-col lg:justify-center"
+      className="relative bg-hero-bg text-on-hero overflow-x-clip md:min-h-[680px] lg:min-h-[min(100vh,920px)] md:flex md:flex-col md:justify-center"
     >
       {/* Subtle Ambient Architectural Grid */}
       <div
@@ -175,8 +175,8 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
       </header>
 
       {/* Hero Foreground Editorial Content */}
-      <section className="relative z-10 w-full max-w-[1240px] mx-auto px-4 sm:px-page-margin pt-28 sm:pt-32 lg:pt-40 pb-8 lg:pb-24">
-        <div className="lg:w-[50%] flex flex-col gap-5 sm:gap-gutter-lg">
+      <section className="relative z-10 w-full max-w-[1240px] mx-auto px-4 sm:px-page-margin pt-24 sm:pt-28 md:pt-32 lg:pt-40 pb-6 md:pb-16 lg:pb-24">
+        <div className="md:w-[54%] lg:w-[50%] flex flex-col gap-5 sm:gap-gutter-lg">
           <div className="flex flex-col gap-gutter-sm">
             <div className="overflow-hidden">
               <p
@@ -187,7 +187,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               </p>
             </div>
 
-            <h1 className="font-display text-[44px] leading-[1.1] tracking-[-1.2px] sm:text-display-lg sm:leading-[1.08] lg:text-display-xl lg:leading-[80px] text-on-hero text-balance">
+            <h1 className="font-display text-[44px] leading-[1.1] tracking-[-1.2px] sm:text-[50px] sm:leading-[1.08] md:text-display-lg md:leading-[1.08] lg:text-display-xl lg:leading-[80px] text-on-hero text-balance">
               <span className="block overflow-hidden">
                 <span
                   style={{ animationDelay: '130ms' }}
@@ -293,7 +293,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
       </section>
 
       {/* Right-Side Full-Height Hero Background Portrait (Static, Permanently Anchored) */}
-      <div className="relative w-full h-[440px] sm:h-[540px] lg:h-auto lg:absolute lg:inset-y-0 lg:right-0 lg:w-[55%] z-[1] overflow-hidden bg-hero-bg">
+      <div className="relative w-full h-[380px] sm:h-[460px] md:h-auto md:absolute md:inset-y-0 md:right-0 md:w-[52%] lg:w-[55%] z-[1] overflow-hidden bg-hero-bg">
         <SafeImage
           src={PORTFOLIO_IMAGES.heroPortrait}
           alt="Mohit Sapkal — Data Analyst and Business Analyst"
@@ -307,7 +307,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
         {/* Seamless Left, Top & Bottom Blends into Hero Background */}
         <div
           aria-hidden="true"
-          className="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-hero-bg via-hero-bg/55 to-transparent"
+          className="pointer-events-none hidden md:block absolute inset-y-0 left-0 w-2/5 lg:w-1/3 bg-gradient-to-r from-hero-bg via-hero-bg/65 to-transparent"
         />
         <div
           aria-hidden="true"

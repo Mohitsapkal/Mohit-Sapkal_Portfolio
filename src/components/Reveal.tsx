@@ -21,7 +21,7 @@ export function Reveal({
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (prefersReduced) {
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
       setIsVisible(true);
       return;
     }
@@ -39,20 +39,29 @@ export function Reveal({
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -36px 0px',
+        threshold: 0.01,
+        rootMargin: '80px 0px 80px 0px',
       }
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
+
+    // Guarantee content never stays hidden on tall stacked tablet/mobile layouts
+    const fallbackTimer = window.setTimeout(() => {
+      setIsVisible(true);
+    }, 900);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallbackTimer);
+    };
   }, []);
 
   const hiddenTransform =
     direction === 'up'
-      ? 'translate-y-5'
+      ? 'translate-y-4'
       : direction === 'down'
-      ? '-translate-y-5'
+      ? '-translate-y-4'
       : 'translate-y-0';
 
   return (

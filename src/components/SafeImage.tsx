@@ -18,7 +18,7 @@ export function SafeImage({
   fallbackTitle,
   fallbackSubtitle,
   darkFallback = false,
-  eager = false,
+  eager = true,
 }: SafeImageProps) {
   const [hasError, setHasError] = useState(false);
 
