@@ -1,4 +1,4 @@
-import { MouseEvent, useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, FileText, Mail, Menu, X } from 'lucide-react';
 import { PORTFOLIO_IMAGES, PROFILE_META } from '../data/portfolioData';
 import { SafeImage } from './SafeImage';
@@ -22,8 +22,6 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState('#home');
-  const [spotlight, setSpotlight] = useState({ x: 32, y: 42 });
-  const heroRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -55,32 +53,15 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleHeroMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    const rect = heroRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-    setSpotlight({ x: xPct, y: yPct });
-  };
-
   return (
     <div
       id="home"
-      ref={heroRef}
-      onMouseMove={handleHeroMouseMove}
       className="relative bg-hero-bg text-on-hero overflow-x-clip lg:min-h-[min(100vh,920px)] lg:flex lg:flex-col lg:justify-center"
     >
-      {/* Subtle Interactive Ambient Architectural Grid & Cursor Spotlight */}
+      {/* Subtle Ambient Architectural Grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 hero-grid-pattern opacity-45"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
-        style={{
-          background: `radial-gradient(640px circle at ${spotlight.x}% ${spotlight.y}%, rgba(200, 238, 99, 0.085), transparent 60%)`,
-        }}
       />
 
       {/* Top Scroll Progress Hairline */}
