@@ -15,6 +15,7 @@ import {
 import { SafeImage } from './SafeImage';
 import { Reveal } from './Reveal';
 import { AnimatedCounter } from './AnimatedCounter';
+import { LinkedInIcon } from './SocialIcons';
 
 function ExpertiseIcon({ icon }: { icon: ExpertiseItem['icon'] }) {
   const cls =
@@ -94,6 +95,7 @@ export function AboutSection() {
               rel="noopener noreferrer"
               className="group min-h-[46px] w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-high text-light-on-surface px-gutter-lg py-3 font-label text-label-lg whitespace-nowrap shrink-0 transition-all duration-state-change hover:border-light-primary hover:-translate-y-0.5 active:scale-95"
             >
+              <LinkedInIcon className="w-4 h-4 shrink-0 text-[#0A66C2]" />
               <span>LinkedIn Profile</span>
               <ArrowUpRight
                 className="w-[18px] h-[18px] transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

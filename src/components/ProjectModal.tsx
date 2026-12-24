@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
 import { ProjectCaseStudy } from '../data/portfolioData';
 import { SafeImage } from './SafeImage';
+import { GitHubIcon } from './SocialIcons';
 
 interface ProjectModalProps {
   project: ProjectCaseStudy | null;
@@ -123,6 +124,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             rel="noopener noreferrer"
             className="group min-h-[44px] inline-flex items-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-lg whitespace-nowrap shrink-0 hover:opacity-90 transition-all duration-state-change active:scale-95"
           >
+            <GitHubIcon className="w-[18px] h-[18px] shrink-0" />
             <span>View on GitHub</span>
             <ArrowUpRight
               className="w-[18px] h-[18px] transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

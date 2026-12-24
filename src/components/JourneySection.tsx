@@ -15,6 +15,7 @@ import {
   PROFILE_META,
 } from '../data/portfolioData';
 import { Reveal } from './Reveal';
+import { LinkedInIcon } from './SocialIcons';
 
 const FILTER_TABS: { id: JourneyFilter; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -242,6 +243,7 @@ export function JourneySection() {
                     rel="noopener noreferrer"
                     className="group inline-flex items-center gap-1.5 font-label text-label-sm text-accent hover:underline underline-offset-4 transition-colors duration-state-change"
                   >
+                    <LinkedInIcon className="w-4 h-4 shrink-0" />
                     <span>View Certifications &amp; Licenses on LinkedIn</span>
                     <ArrowUpRight
                       className="w-4 h-4 transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

@@ -1,6 +1,7 @@
-import { ArrowUp, ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, FileText, Mail } from 'lucide-react';
 import { FEATURED_PROJECTS, PROFILE_META } from '../data/portfolioData';
 import { Reveal } from './Reveal';
+import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
 const FOOTER_NAV = [
   { label: 'Home', href: '#home' },
@@ -73,7 +74,10 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="group inline-flex items-center justify-between rounded-sm border border-hero-border bg-hero-surface px-3.5 py-2.5 text-body-sm text-on-hero hover:border-accent transition-colors duration-state-change"
                 >
-                  <span className="font-label">GitHub · @Mohitsapkal</span>
+                  <span className="inline-flex items-center gap-2 font-label">
+                    <GitHubIcon className="w-4 h-4 shrink-0" />
+                    <span>GitHub · @Mohitsapkal</span>
+                  </span>
                   <ArrowUpRight
                     className="w-4 h-4 text-hero-muted group-hover:text-accent transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
@@ -85,8 +89,26 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="group inline-flex items-center justify-between rounded-sm border border-hero-border bg-hero-surface px-3.5 py-2.5 text-body-sm text-on-hero hover:border-accent transition-colors duration-state-change"
                 >
-                  <span className="font-label">
-                    LinkedIn · {PROFILE_META.linkedinHandle}
+                  <span className="inline-flex items-center gap-2 font-label">
+                    <LinkedInIcon className="w-4 h-4 shrink-0 text-[#3B9DF8] group-hover:text-accent transition-colors duration-state-change" />
+                    <span>LinkedIn · {PROFILE_META.linkedinHandle}</span>
+                  </span>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-hero-muted group-hover:text-accent transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+                <a
+                  href={PROFILE_META.resumePdfUrl}
+                  download={PROFILE_META.resumeFileName}
+                  className="group inline-flex items-center justify-between rounded-sm border border-hero-border bg-hero-surface px-3.5 py-2.5 text-body-sm text-on-hero hover:border-accent transition-colors duration-state-change"
+                >
+                  <span className="inline-flex items-center gap-2 font-label">
+                    <FileText
+                      className="w-4 h-4 shrink-0 text-accent"
+                      aria-hidden="true"
+                    />
+                    <span>Resume (PDF)</span>
                   </span>
                   <ArrowUpRight
                     className="w-4 h-4 text-hero-muted group-hover:text-accent transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

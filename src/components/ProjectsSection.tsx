@@ -7,6 +7,7 @@ import {
 } from '../data/portfolioData';
 import { SafeImage } from './SafeImage';
 import { Reveal } from './Reveal';
+import { GitHubIcon } from './SocialIcons';
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectCaseStudy) => void;
@@ -35,6 +36,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           rel="noopener noreferrer"
           className="group inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface hover:text-light-secondary whitespace-nowrap shrink-0 transition-colors duration-state-change"
         >
+          <GitHubIcon className="w-[18px] h-[18px] shrink-0" />
           <span>All Repositories on GitHub</span>
           <ArrowUpRight
             className="w-[18px] h-[18px] transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -124,6 +126,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     rel="noopener noreferrer"
                     className="group/btn min-h-[44px] inline-flex items-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-5 sm:px-gutter-lg py-2.5 font-label text-label-lg whitespace-nowrap shrink-0 transition-transform duration-state-change hover:-translate-y-0.5 active:scale-95"
                   >
+                    <GitHubIcon className="w-[18px] h-[18px] shrink-0" />
                     <span>View on GitHub</span>
                     <ArrowUpRight
                       className="w-[18px] h-[18px] transition-transform duration-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
@@ -163,6 +166,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-1 font-label text-label-md text-light-on-surface hover:text-light-secondary whitespace-nowrap shrink-0"
           >
+            <GitHubIcon className="w-4 h-4 shrink-0" />
             <span>Browse All Repositories</span>
             <ArrowUpRight
               className="w-4 h-4 transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

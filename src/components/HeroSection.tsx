@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight, FileText, Mail, Menu, X } from 'lucide-react';
 import { PORTFOLIO_IMAGES, PROFILE_META } from '../data/portfolioData';
 import { SafeImage } from './SafeImage';
+import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
 interface HeroSectionProps {
   onOpenResume: () => void;
@@ -300,7 +301,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
             aria-label="Mohit Sapkal LinkedIn"
             className="w-10 h-10 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-on-hero hover:bg-accent hover:text-on-accent transition-all duration-state-change hover:scale-110"
           >
-            <span className="font-mono text-mono-sm">in</span>
+            <LinkedInIcon className="w-4 h-4" />
           </a>
           <a
             href={PROFILE_META.githubUrl}
@@ -309,7 +310,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
             aria-label="Mohit Sapkal GitHub"
             className="w-10 h-10 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-on-hero hover:bg-accent hover:text-on-accent transition-all duration-state-change hover:scale-110"
           >
-            <span className="font-mono text-mono-sm">gh</span>
+            <GitHubIcon className="w-4 h-4" />
           </a>
           <a
             href="#contact"

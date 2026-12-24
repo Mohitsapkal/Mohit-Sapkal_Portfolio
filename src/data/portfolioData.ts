@@ -77,6 +77,8 @@ export const PROFILE_META = {
   linkedinUrl: 'https://www.linkedin.com/in/mohit-sapkal/',
   linkedinHandle: '/in/mohit-sapkal',
   githubUrl: 'https://github.com/Mohitsapkal',
+  resumePdfUrl: '/assets/aistudio/Mohit_Sapkal_Resume_fb56c8ea.pdf',
+  resumeFileName: 'Mohit_Sapkal_Resume.pdf',
   aboutCounters: [
     { value: '15+', label: 'Dashboards Built' },
     { value: '95%', label: 'Data Accuracy' },

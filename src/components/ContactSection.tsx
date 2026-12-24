@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react';
 import { ArrowUpRight, Check, Mail, Send } from 'lucide-react';
 import { PROFILE_META } from '../data/portfolioData';
 import { Reveal } from './Reveal';
+import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
@@ -94,13 +95,18 @@ export function ContactSection() {
                 rel="noopener noreferrer"
                 className="group min-h-[56px] rounded-md bg-light-surface-container-high border border-light-outline-variant p-4 sm:p-gutter-md flex items-center justify-between gap-gutter-sm transition-all duration-state-change hover:border-light-primary hover:-translate-y-0.5"
               >
-                <div className="min-w-0">
-                  <span className="font-headline text-title-md text-light-on-surface block">
-                    LinkedIn
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-10 h-10 shrink-0 rounded-full bg-light-surface-container-low flex items-center justify-center text-[#0A66C2] transition-colors duration-state-change group-hover:bg-[#0A66C2]/10">
+                    <LinkedInIcon className="w-[18px] h-[18px]" />
                   </span>
-                  <span className="font-body text-body-sm text-light-on-surface-variant block truncate">
-                    {PROFILE_META.linkedinHandle}
-                  </span>
+                  <div className="min-w-0">
+                    <span className="font-headline text-title-md text-light-on-surface block">
+                      LinkedIn
+                    </span>
+                    <span className="font-body text-body-sm text-light-on-surface-variant block truncate">
+                      {PROFILE_META.linkedinHandle}
+                    </span>
+                  </div>
                 </div>
                 <ArrowUpRight
                   className="w-[18px] h-[18px] shrink-0 text-light-on-surface transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -113,13 +119,18 @@ export function ContactSection() {
                 rel="noopener noreferrer"
                 className="group min-h-[56px] rounded-md bg-light-surface-container-high border border-light-outline-variant p-4 sm:p-gutter-md flex items-center justify-between gap-gutter-sm transition-all duration-state-change hover:border-light-primary hover:-translate-y-0.5"
               >
-                <div className="min-w-0">
-                  <span className="font-headline text-title-md text-light-on-surface block">
-                    GitHub
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-10 h-10 shrink-0 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface transition-colors duration-state-change group-hover:bg-light-primary/10">
+                    <GitHubIcon className="w-[18px] h-[18px]" />
                   </span>
-                  <span className="font-body text-body-sm text-light-on-surface-variant block truncate">
-                    @Mohitsapkal
-                  </span>
+                  <div className="min-w-0">
+                    <span className="font-headline text-title-md text-light-on-surface block">
+                      GitHub
+                    </span>
+                    <span className="font-body text-body-sm text-light-on-surface-variant block truncate">
+                      @Mohitsapkal
+                    </span>
+                  </div>
                 </div>
                 <ArrowUpRight
                   className="w-[18px] h-[18px] shrink-0 text-light-on-surface transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
