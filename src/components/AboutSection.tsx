@@ -42,42 +42,18 @@ export function AboutSection() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-gutter-xl items-center">
         {/* Left Statement + Metrics */}
         <Reveal className="lg:col-span-6 flex flex-col gap-5 sm:gap-gutter-lg">
-          <div className="flex flex-col gap-2">
-            <span className="font-mono text-mono-sm uppercase tracking-[0.14em] text-light-on-surface-variant">
-              About Me · I am
-            </span>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.06] text-light-on-surface">
-              Mohit Sapkal
-            </h2>
-            <p className="font-headline text-lg sm:text-xl text-light-secondary font-medium tracking-tight">
-              Data Analyst &amp; Business Analyst
+          <blockquote className="relative border-l-[3px] border-accent pl-4 sm:pl-5 py-1">
+            <p className="font-body text-[15px] sm:text-body-md leading-relaxed text-light-on-surface italic text-pretty">
+              &ldquo;Hi, I&rsquo;m Mohit Sapkal &mdash; a curious B.Tech AI &amp;
+              Data Science student at MIT Aurangabad who loves turning messy
+              numbers into simple stories people can actually trust and act on.
+              Along with earning my AWS Machine Learning and Oracle Generative
+              AI certifications, my dream is to build smart, honest data and AI
+              solutions that solve real-world problems, help teams make better
+              decisions, and keep me learning something meaningful every single
+              day.&rdquo;
             </p>
-            <div
-              aria-hidden="true"
-              className="mt-1 h-[3px] w-16 rounded-full bg-accent"
-            />
-          </div>
-
-          {/* Editorial Focus Descriptors */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-gutter-sm text-label-md text-light-on-surface">
-            {PROFILE_META.aboutChips.map((chip) => (
-              <span
-                key={chip}
-                className="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-high px-3.5 sm:px-gutter-md py-1.5 font-label text-xs sm:text-label-md text-light-on-surface transition-colors duration-state-change hover:border-light-primary"
-              >
-                {chip}
-              </span>
-            ))}
-          </div>
-
-          <p className="font-body text-sm sm:text-body-md text-light-on-surface-variant text-pretty">
-            Pursuing a B.Tech in Artificial Intelligence &amp; Data Science at
-            Maharashtra Institute of Technology Aurangabad (2023–2027) with a
-            practical focus on Machine Learning and Deep Learning. Certified as
-            an AWS Machine Learning Engineer – Associate and Oracle Cloud
-            Infrastructure 2025 Generative AI Professional, I build clean SQL
-            models, automated Python pipelines, and executive BI dashboards.
-          </p>
+          </blockquote>
 
           {/* Metric Counters */}
           <div className="grid grid-cols-3 gap-3 sm:gap-gutter-lg pt-gutter-sm">
