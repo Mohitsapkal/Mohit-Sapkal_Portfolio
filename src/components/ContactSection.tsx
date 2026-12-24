@@ -99,7 +99,7 @@ export function ContactSection() {
                     LinkedIn
                   </span>
                   <span className="font-body text-body-sm text-light-on-surface-variant block truncate">
-                    /in/mohitsapkal
+                    {PROFILE_META.linkedinHandle}
                   </span>
                 </div>
                 <ArrowUpRight

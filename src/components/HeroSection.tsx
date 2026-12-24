@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight, FileText, Mail, Menu, X } from 'lucide-react';
 import { PORTFOLIO_IMAGES, PROFILE_META } from '../data/portfolioData';
 import { SafeImage } from './SafeImage';
-import { AnimatedCounter } from './AnimatedCounter';
 
 interface HeroSectionProps {
   onOpenResume: () => void;
@@ -262,32 +261,6 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               />
               <span>Download Resume</span>
             </button>
-          </div>
-
-          {/* Bottom Credential Strip with Expanding Hairline Rules */}
-          <div
-            style={{ animationDelay: '500ms' }}
-            className="relative pt-5 sm:pt-gutter-lg mt-gutter-xs sm:mt-gutter-sm grid grid-cols-3 gap-3 sm:gap-gutter-md max-w-lg animate-hero-enter"
-          >
-            <div
-              aria-hidden="true"
-              style={{ animationDelay: '480ms' }}
-              className="absolute top-0 inset-x-0 h-[1px] bg-hero-border animate-rule-x"
-            />
-            {PROFILE_META.heroCredentials.map((cred) => (
-              <div
-                key={cred.label}
-                className="flex flex-col gap-gutter-xs transition-transform duration-state-change hover:-translate-y-0.5"
-              >
-                <AnimatedCounter
-                  value={cred.value}
-                  className="font-headline text-base sm:text-title-lg text-on-hero tabular-nums"
-                />
-                <span className="font-body text-xs sm:text-body-sm text-hero-muted">
-                  {cred.label}
-                </span>
-              </div>
-            ))}
           </div>
         </div>
       </section>

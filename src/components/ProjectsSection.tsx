@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import {
   FEATURED_PROJECTS,
+  MORE_GITHUB_PROJECTS,
   PROFILE_META,
   ProjectCaseStudy,
 } from '../data/portfolioData';
@@ -75,6 +76,9 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 } flex flex-col gap-4 sm:gap-gutter-md`}
               >
                 <div className="flex flex-wrap items-center gap-gutter-xs">
+                  <span className="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary tabular-nums">
+                    {project.order} · {project.dateLabel}
+                  </span>
                   {project.tags.map((tag, idx) => (
                     <span
                       key={tag}
@@ -140,6 +144,66 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           </Reveal>
         ))}
       </div>
+
+      {/* Additional Projects in GitHub Sequence */}
+      <Reveal delayMs={120} className="mt-10 sm:mt-section-sm pt-8 sm:pt-gutter-xl border-t border-light-outline-variant">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+          <div>
+            <h3 className="font-headline text-lg sm:text-title-lg text-light-on-surface">
+              More Analytics Projects on GitHub
+            </h3>
+            <p className="font-body text-body-sm text-light-on-surface-variant">
+              Continuing in chronological repository sequence from{' '}
+              <span className="font-mono text-mono-sm">github.com/Mohitsapkal</span>.
+            </p>
+          </div>
+          <a
+            href={`${PROFILE_META.githubUrl}?tab=repositories`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-1 font-label text-label-md text-light-on-surface hover:text-light-secondary whitespace-nowrap shrink-0"
+          >
+            <span>Browse All Repositories</span>
+            <ArrowUpRight
+              className="w-4 h-4 transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {MORE_GITHUB_PROJECTS.map((repo) => (
+            <a
+              key={repo.id}
+              href={repo.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group rounded-md bg-light-surface-container-high border border-light-outline-variant p-4 sm:p-5 flex flex-col justify-between gap-3 transition-all duration-state-change hover:border-light-primary hover:-translate-y-0.5"
+            >
+              <div className="flex flex-col gap-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    {repo.order} · {repo.dateLabel}
+                  </span>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-light-on-surface-variant group-hover:text-light-on-surface transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                </div>
+                <h4 className="font-headline text-title-md text-light-on-surface">
+                  {repo.title}
+                </h4>
+                <p className="font-body text-body-sm text-light-on-surface-variant">
+                  {repo.summary}
+                </p>
+              </div>
+              <span className="font-mono text-mono-sm text-light-secondary">
+                {repo.tool}
+              </span>
+            </a>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }

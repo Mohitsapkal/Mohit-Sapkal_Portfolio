@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   ArrowRight,
+  ArrowUpRight,
   Award,
   CheckCircle2,
   Database,
@@ -11,6 +12,7 @@ import {
   JOURNEY_MILESTONES,
   JourneyFilter,
   JourneyMilestone,
+  PROFILE_META,
 } from '../data/portfolioData';
 import { Reveal } from './Reveal';
 
@@ -18,7 +20,6 @@ const FILTER_TABS: { id: JourneyFilter; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'education', label: 'Education' },
   { id: 'certification', label: 'Certifications' },
-  { id: 'achievement', label: 'Achievements' },
 ];
 
 function MilestoneIcon({ icon }: { icon: JourneyMilestone['icon'] }) {
@@ -77,9 +78,9 @@ export function JourneySection() {
               My Journey
             </h2>
             <p className="font-body text-sm sm:text-body-md text-light-on-surface-variant text-pretty">
-              Academic foundation in AI &amp; Data Science, industry-aligned
-              certifications, and milestone analytics achievements. Select any
-              category or milestone to inspect details.
+              Academic foundation in AI &amp; Data Science and verified cloud
+              &amp; AI certifications. Select any category or milestone to
+              inspect details.
             </p>
           </div>
 
@@ -147,9 +148,20 @@ export function JourneySection() {
                       <h3 className="font-headline text-title-md sm:text-title-lg text-light-on-surface mt-1">
                         {milestone.title}
                       </h3>
+                      {milestone.issuer && (
+                        <p className="font-label text-label-sm text-light-on-surface">
+                          {milestone.issuer}
+                        </p>
+                      )}
                       <p className="font-body text-body-sm text-light-on-surface-variant">
                         {milestone.summary}
                       </p>
+                      {milestone.credentialUrl && (
+                        <span className="mt-1 inline-flex items-center gap-1 font-label text-xs text-light-secondary">
+                          <span>{milestone.credentialLabel || 'Verified Credential'}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </span>
+                      )}
                     </div>
                     <ArrowRight
                       className={`w-5 h-5 shrink-0 transition-transform duration-state-change ${
@@ -176,9 +188,15 @@ export function JourneySection() {
                   <MilestoneIcon icon={activeMilestone.icon} />
                 </div>
 
-                <h3 className="font-headline text-xl sm:text-headline-sm text-on-hero mb-gutter-sm">
+                <h3 className="font-headline text-xl sm:text-headline-sm text-on-hero mb-1">
                   {activeMilestone.title}
                 </h3>
+
+                {activeMilestone.issuer && (
+                  <p className="font-label text-label-sm text-accent mb-gutter-sm">
+                    {activeMilestone.issuer}
+                  </p>
+                )}
 
                 <p className="font-body text-sm sm:text-body-md text-hero-muted mb-gutter-lg text-pretty">
                   {activeMilestone.description}
@@ -199,6 +217,37 @@ export function JourneySection() {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="border-t border-hero-border mt-gutter-lg pt-gutter-md flex flex-col items-start gap-3">
+                  {activeMilestone.credentialUrl && (
+                    <a
+                      href={activeMilestone.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group min-h-[42px] inline-flex items-center gap-2 rounded-full bg-accent text-on-accent px-4 py-2 font-label text-label-sm whitespace-nowrap transition-transform duration-state-change hover:-translate-y-0.5 active:scale-95"
+                    >
+                      <span>
+                        {activeMilestone.credentialLabel || 'Verify Credential'}
+                      </span>
+                      <ArrowUpRight
+                        className="w-4 h-4 transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  )}
+                  <a
+                    href={PROFILE_META.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1.5 font-label text-label-sm text-accent hover:underline underline-offset-4 transition-colors duration-state-change"
+                  >
+                    <span>View Certifications &amp; Licenses on LinkedIn</span>
+                    <ArrowUpRight
+                      className="w-4 h-4 transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
                 </div>
               </div>
             </aside>

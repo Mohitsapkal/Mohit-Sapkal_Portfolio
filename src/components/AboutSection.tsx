@@ -42,13 +42,21 @@ export function AboutSection() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-gutter-xl items-center">
         {/* Left Statement + Metrics */}
         <Reveal className="lg:col-span-6 flex flex-col gap-5 sm:gap-gutter-lg">
-          <h2 className="font-headline text-2xl sm:text-headline-lg-mobile lg:text-headline-md text-light-on-surface text-balance leading-snug">
-            I am Mohit Sapkal, helping organizations turn{' '}
-            <span className="text-light-on-surface-variant">
-              raw operational data
-            </span>{' '}
-            into clear, measurable business growth.
-          </h2>
+          <div className="flex flex-col gap-2">
+            <span className="font-mono text-mono-sm uppercase tracking-[0.14em] text-light-on-surface-variant">
+              About Me · I am
+            </span>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.06] text-light-on-surface">
+              Mohit Sapkal
+            </h2>
+            <p className="font-headline text-lg sm:text-xl text-light-secondary font-medium tracking-tight">
+              Data Analyst &amp; Business Analyst
+            </p>
+            <div
+              aria-hidden="true"
+              className="mt-1 h-[3px] w-16 rounded-full bg-accent"
+            />
+          </div>
 
           {/* Editorial Focus Descriptors */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-gutter-sm text-label-md text-light-on-surface">
@@ -63,11 +71,12 @@ export function AboutSection() {
           </div>
 
           <p className="font-body text-sm sm:text-body-md text-light-on-surface-variant text-pretty">
-            With a B.Tech in Artificial Intelligence &amp; Data Science, I
-            bridge the gap between technical data engineering and executive
-            decision-making—building SQL data models, automated Python
-            pipelines, and intuitive Power BI &amp; Tableau dashboards that
-            uncover revenue levers and operational bottlenecks.
+            Pursuing a B.Tech in Artificial Intelligence &amp; Data Science at
+            Maharashtra Institute of Technology Aurangabad (2023–2027) with a
+            practical focus on Machine Learning and Deep Learning. Certified as
+            an AWS Machine Learning Engineer – Associate and Oracle Cloud
+            Infrastructure 2025 Generative AI Professional, I build clean SQL
+            models, automated Python pipelines, and executive BI dashboards.
           </p>
 
           {/* Metric Counters */}
@@ -92,12 +101,24 @@ export function AboutSection() {
             ))}
           </div>
 
-          <div className="pt-gutter-xs">
+          <div className="pt-gutter-xs flex flex-wrap items-center gap-3 sm:gap-gutter-md">
             <a
               href="#journey"
               className="group min-h-[46px] w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg whitespace-nowrap shrink-0 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95"
             >
               <span>Explore My Journey</span>
+              <ArrowUpRight
+                className="w-[18px] h-[18px] transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+            <a
+              href={PROFILE_META.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group min-h-[46px] w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-high text-light-on-surface px-gutter-lg py-3 font-label text-label-lg whitespace-nowrap shrink-0 transition-all duration-state-change hover:border-light-primary hover:-translate-y-0.5 active:scale-95"
+            >
+              <span>LinkedIn Profile</span>
               <ArrowUpRight
                 className="w-[18px] h-[18px] transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
@@ -112,7 +133,7 @@ export function AboutSection() {
             <SafeImage
               src={PORTFOLIO_IMAGES.aboutPortrait}
               alt="Mohit Sapkal — Data Analyst and Business Analyst"
-              className="w-full h-auto sm:aspect-[3/4] object-cover object-top transition-transform duration-700 ease-surface-enter group-hover:scale-[1.03]"
+              className="block w-full h-auto object-cover object-top transition-transform duration-700 ease-surface-enter group-hover:scale-[1.03]"
               fallbackTitle="Mohit Sapkal"
               fallbackSubtitle="B.Tech AI & Data Science"
             />

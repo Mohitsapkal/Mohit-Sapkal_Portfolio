@@ -85,7 +85,9 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="group inline-flex items-center justify-between rounded-sm border border-hero-border bg-hero-surface px-3.5 py-2.5 text-body-sm text-on-hero hover:border-accent transition-colors duration-state-change"
                 >
-                  <span className="font-label">LinkedIn · /in/mohitsapkal</span>
+                  <span className="font-label">
+                    LinkedIn · {PROFILE_META.linkedinHandle}
+                  </span>
                   <ArrowUpRight
                     className="w-4 h-4 text-hero-muted group-hover:text-accent transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
@@ -103,7 +105,7 @@ export function Footer() {
                       rel="noopener noreferrer"
                       className="hover:text-accent transition-colors duration-state-change"
                     >
-                      {proj.title.replace(' Dashboard', '').replace(' Analytics', '')}
+                      {proj.title.split(' — ')[0]}
                     </a>
                   </span>
                 ))}

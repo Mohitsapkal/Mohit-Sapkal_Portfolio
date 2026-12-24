@@ -1,4 +1,12 @@
-export type JourneyCategory = 'education' | 'certification' | 'achievement';
+import heroPortraitImg from '../assets/images/mohit_hero_portrait_1798089786493.jpg';
+import loyaltyIqImg from '../assets/images/project_loyaltyiq_1798092466985.jpg';
+import bankingFraudImg from '../assets/images/project_banking_fraud_1798092468390.jpg';
+import financialBiImg from '../assets/images/project_financial_bi_v2_1798089820066.jpg';
+import roadAccidentImg from '../assets/images/project_road_accident_v2_1798089820766.jpg';
+import etlPipelineImg from '../assets/images/project_etl_pipeline_1798089780373.jpg';
+import auraAiImg from '../assets/images/project_aura_ai_1798089779560.jpg';
+
+export type JourneyCategory = 'education' | 'certification';
 export type JourneyFilter = 'all' | JourneyCategory;
 
 export interface JourneyMilestone {
@@ -8,14 +16,19 @@ export interface JourneyMilestone {
   period: string;
   badge: string;
   title: string;
+  issuer?: string;
   summary: string;
   description: string;
   points: string[];
+  credentialUrl?: string;
+  credentialLabel?: string;
   icon: 'school' | 'badge' | 'database' | 'trophy';
 }
 
 export interface ProjectCaseStudy {
   id: string;
+  order: string;
+  dateLabel: string;
   title: string;
   imageUrl: string;
   imageAlt: string;
@@ -27,6 +40,16 @@ export interface ProjectCaseStudy {
   metrics: { label: string; value: string }[];
   architectureSummary: string;
   deliverables: string[];
+}
+
+export interface SecondaryRepoItem {
+  id: string;
+  order: string;
+  title: string;
+  tool: string;
+  dateLabel: string;
+  summary: string;
+  githubUrl: string;
 }
 
 export interface TechStackItem {
@@ -43,27 +66,21 @@ export interface ExpertiseItem {
 }
 
 export const PORTFOLIO_IMAGES = {
-  heroPortrait:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAdfsPIjAg6ysKCbDQe8NlmPR65hlW7Y3DV1xUiSZBNbgBcjDQ6rCUvO7sdIOYju0Pq7tFjNiJixoAR7y4qZBva7l3uJVRKNQBRZEImD6FQhFEI_Uczi4ZJnxnUWcxUDAbEmXH5hN9xyxYM8a5LX2kmiwVEF49xTVjfoCORBBx0lTWG-s6_NNvMR-oSGVyLYX4rhC1voqxgtTIGSexeCQWQN5DTiXIWNcOznzUdoxpA3Vgix7rtkg0PUDg',
-  aboutPortrait:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBDoCOGv7k2CkG2oM6LlC-ugUzM2pjzIh4wzHke0g1y4NBddWBx6zZcQjfXhXhD7LARjKGY7KSQWuWvnAYUBBil4VxSrpZZ51c6jTsV0n5CmBSd3IeBlZJKhN-lLS6bqnAXq_YNVvcD4CGx0ciINFAq3c-BMyQl9R6f6lrzu6GFk88LzrPp3b4cUezy9LyrBP2DEf3FiCXXMCxoQ5qzJx_BnB-JpHqWIHHokEH1Bl9Fn_yiGyz4MkmhcKcs3WIJ',
+  heroPortrait: heroPortraitImg,
+  aboutPortrait: '/assets/aistudio/Modern_Office_Portrait_with_Greenery_fba64ffb.png',
 };
 
 export const PROFILE_META = {
   name: 'Mohit Sapkal',
   role: 'Data Analyst & Business Analyst',
   email: 'mohitsapkal41@gmail.com',
-  linkedinUrl: 'https://www.linkedin.com/in/mohitsapkal/',
+  linkedinUrl: 'https://www.linkedin.com/in/mohit-sapkal/',
+  linkedinHandle: '/in/mohit-sapkal',
   githubUrl: 'https://github.com/Mohitsapkal',
-  heroCredentials: [
-    { value: 'B.Tech', label: 'AI & Data Science' },
-    { value: '15+', label: 'BI Dashboards' },
-    { value: '85%', label: 'ETL Time Saved' },
-  ],
   aboutCounters: [
     { value: '15+', label: 'Dashboards Built' },
     { value: '95%', label: 'Data Accuracy' },
-    { value: '4', label: 'Core Case Studies' },
+    { value: '6', label: 'Featured Projects' },
   ],
   aboutChips: [
     'Data Analytics → Strategy',
@@ -77,182 +94,282 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     id: 'btech',
     category: 'education',
     categoryLabel: 'Education',
-    period: '2021 — 2025',
-    badge: 'EDUCATION · 2021–2025',
+    period: 'Aug 2023 — May 2027',
+    badge: 'EDUCATION · AUG 2023–MAY 2027',
     title: 'B.Tech in Artificial Intelligence & Data Science',
+    issuer: 'Maharashtra Institute of Technology Aurangabad',
     summary:
-      'Focused on statistical modeling, DBMS, Python engineering, and applied machine learning.',
+      'Grade: 70% · Focused on Machine Learning, Deep Learning & Data Science.',
     description:
-      'Completed an intensive four-year engineering curriculum bridging computer science, statistical inference, relational databases, and applied machine learning.',
+      'Pursuing a Bachelor of Technology in Artificial Intelligence and Data Science at Maharashtra Institute of Technology Aurangabad with a practical focus on Machine Learning, Deep Learning, and applied analytics.',
     points: [
-      'Core coursework in SQL Database Systems, Probability & Statistics, and Data Mining.',
-      'Capstone focus on automated ETL pipelines and conversational BI interfaces (AURA AI).',
-      'Mentored peers in Python data cleaning and Power BI dashboard storytelling.',
+      'Institution: Maharashtra Institute of Technology Aurangabad (Grade: 70%).',
+      'Core focus areas: Machine Learning, Deep Learning, and applied AI & Data Science.',
+      'Hands-on coursework spanning SQL database systems, Python automation, and executive BI dashboards.',
     ],
     icon: 'school',
   },
   {
-    id: 'powerbi',
+    id: 'aws-mle',
     category: 'certification',
-    categoryLabel: 'Certification',
-    period: '2024',
-    badge: 'CERTIFICATION · 2024',
-    title: 'Microsoft Power BI Data Analyst (PL-300)',
+    categoryLabel: 'License & Certification',
+    period: 'AWS · Credly',
+    badge: 'CERTIFICATION · AWS',
+    title: 'AWS Certified Machine Learning Engineer – Associate',
+    issuer: 'Amazon Web Services (AWS)',
     summary:
-      'Star-schema data modeling, DAX time-intelligence, and executive KPI reporting.',
+      'Validated expertise in building, deploying, operating, and monitoring machine learning solutions on AWS.',
     description:
-      'Mastered enterprise BI architecture, star-schema modeling, DAX time-intelligence measures, and row-level security for executive reporting.',
+      'Industry-recognized AWS associate certification verifying practical ability to prepare data for ML, train and deploy models, and manage production MLOps workflows on Amazon Web Services.',
     points: [
-      'Built multi-page financial and operational scorecards with drill-through KPIs.',
-      'Optimized Power Query M transformations to reduce dataset refresh latency.',
-      'Applied clean editorial layout principles for instant executive scannability.',
+      'Verified digital badge hosted on Credly and linked on LinkedIn.',
+      'Covers data preparation, feature engineering, model training, deployment, and monitoring.',
+      'Reinforces scalable cloud ML pipelines alongside SQL and Python analytics workflows.',
     ],
+    credentialUrl:
+      'https://www.credly.com/badges/f75e1dd6-bbc2-4597-975d-40feb5267e37/linked_in_profile',
+    credentialLabel: 'Verify Badge on Credly',
     icon: 'badge',
   },
   {
-    id: 'sqlpython',
+    id: 'oracle-genai',
     category: 'certification',
-    categoryLabel: 'Certification',
-    period: '2023',
-    badge: 'CERTIFICATION · 2023',
-    title: 'Google Data Analytics & Advanced SQL',
+    categoryLabel: 'License & Certification',
+    period: '2025 · Oracle',
+    badge: 'CERTIFICATION · 2025',
+    title: 'Oracle Cloud Infrastructure 2025 Certified Generative AI Professional',
+    issuer: 'Oracle Cloud Infrastructure',
     summary:
-      'Window functions, CTE query tuning, exploratory data analysis, and Tableau storytelling.',
+      'Certified in LLM architecture, prompt engineering, RAG workflows, and OCI Generative AI services.',
     description:
-      'Completed hands-on specialization in analytical problem-solving, complex SQL querying, Python data manipulation, and visual storytelling.',
+      'Official Oracle 2025 professional certification validating skills in Large Language Models, Retrieval-Augmented Generation (RAG), semantic search, and deploying enterprise Generative AI solutions on OCI.',
     points: [
-      'Wrote analytical queries using CTEs, window functions, and cohort aggregations.',
-      'Automated CSV/JSON data hygiene workflows in Python using Pandas and NumPy.',
-      'Designed interactive Tableau dashboards for geospatial and trend analysis.',
+      'Official shareable credential issued by Oracle University.',
+      'Covers LLM fundamentals, fine-tuning, vector databases, and RAG pipelines.',
+      'Directly powers conversational analytics projects such as AURA AI.',
     ],
+    credentialUrl:
+      'https://catalog-education.oracle.com/ords/certview/sharebadge?id=06E2C0304C246745D1DF21B6080FF81214A809D1AF8418958EDF093BD1A9A8FD',
+    credentialLabel: 'Verify Badge on Oracle',
     icon: 'database',
-  },
-  {
-    id: 'caseathon',
-    category: 'achievement',
-    categoryLabel: 'Achievement',
-    period: '2024',
-    badge: 'ACHIEVEMENT · 2024',
-    title: '1st Place — Business Analytics Caseathon',
-    summary:
-      'Built an end-to-end retail margin & churn diagnostic model under a 24-hour sprint.',
-    description:
-      'Led a three-member analytics team to diagnose retail margin leakage and customer churn across a 500K-row dataset in 24 hours.',
-    points: [
-      'Identified top 3 SKU categories driving 68% of promotional margin erosion.',
-      'Delivered an executive Power BI deck with actionable pricing recommendations.',
-      'Recognized by industry judges for clarity of business problem framing.',
-    ],
-    icon: 'trophy',
   },
 ];
 
 export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
   {
-    id: 'financial-performance',
-    title: 'Financial Performance Analytics Dashboard',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCkLTe812GaVZ8STVHq7VIYVT3DM7PWM0gzVSara3OoXy2dKlaR2TFuf-BAFJ_UmS9NxYpZUaJZ7aU8hBL6576ax-G9Bv_tWUuUuBzX7ypVA1wixmF1X55G1h2YTieDEVCvGZwdSBgRBWlPKb-I4SE-rAR2rU9lhpbr7sS1GfiEUW3iaPfRPJrRn84a5JM52f80os6mP2lafr97n-ZmINSGHFSPJBqn_NbHhyj_5-dE94TjJu8YKsNZY21l',
-    imageAlt: 'Financial Performance Analytics Dashboard preview',
+    id: 'loyaltyiq',
+    order: '01',
+    dateLabel: 'Dec 2026',
+    title: 'LoyaltyIQ — Customer Loyalty & Retention Intelligence',
+    imageUrl: loyaltyIqImg,
+    imageAlt: 'LoyaltyIQ Customer Loyalty and Retention Intelligence dashboard preview',
     imageLeft: true,
-    tags: ['Power BI', 'SQL', 'DAX', 'Excel'],
+    tags: ['SQL', 'Python', 'Power BI'],
     businessProblem:
-      'Finance leadership lacked a unified view of quarterly revenue variance, gross margin erosion, and regional cost overruns across 12+ fragmented spreadsheets.',
+      'A retail loyalty program with 3,000 members needed to understand which segments drive revenue, identify members drifting away before churn, and evaluate reward redemption behavior.',
     keyInsights:
-      'Identified a 14.2% margin leakage in two underperforming product lines and built dynamic YoY/QoQ DAX measures that cut monthly close reporting from 4 days to 2 hours.',
+      'Champions (25.9% of buyers) generate 63.0% of total revenue. Flagged 429 at-risk members holding 128,454 unredeemed points (Rs.1.31 Cr prior-year spend) and found redeemers spend 6.8x more.',
     githubUrl:
-      'https://github.com/Mohitsapkal/Financial-Performance-Analytics-Dashboard',
+      'https://github.com/Mohitsapkal/LoyaltyIQ-Customer-Loyalty-Retention-Intelligence-Platform',
     metrics: [
-      { label: 'Margin Leakage Found', value: '14.2%' },
-      { label: 'Close Time Reduced', value: '4d → 2h' },
-      { label: 'Consolidated Sources', value: '12+ Sheets' },
+      { label: 'Program Members', value: '3,000' },
+      { label: 'Champions Revenue', value: '63.0%' },
+      { label: 'At-Risk Members', value: '429' },
     ],
     architectureSummary:
-      'Consolidated regional Excel P&L exports into a SQL staging layer, normalized into a star schema with dedicated Date, Product, and Cost-Center dimensions, and powered with time-intelligence DAX.',
+      'End-to-end loyalty analytics workflow progressing from raw transactional data to analytical SQL RFM segmentation, Python data preparation, an interactive Power BI dashboard, and a win-back campaign BRD.',
     deliverables: [
-      'Executive P&L overview with dynamic YoY, QoQ, and budget variance decomposition',
-      'Drill-through cost-center waterfall view for regional finance controllers',
-      'Automated Power Query M ingestion template eliminating manual copy-paste steps',
+      'SQL RFM segmentation & retention cohort analysis scripts',
+      'Interactive Power BI loyalty & reward redemption dashboard',
+      'Win-back campaign Business Requirements Document (BRD)',
     ],
   },
   {
-    id: 'road-accident',
-    title: 'Road Accident Analytics Dashboard',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBUf0k0zMYK4ONsDlKz4pBc1oRUlyzLSHCT3Pm2BDU6fd59qFhjbmdkWsJiYssJqo20UPH-2DffGH8xGbCGQ_MzIkIwB1iRyVEENuwjwjapoCI1k5r2kp_Ff8xVgwMXZWT5ULYqIKOtAbDxN-PDn2w9rAFyvU-gC-t41bhzKZbtDbWu9UhgLu1cb1vr4HGRTfQYI401bF8lT97wNg-WD5nZ1cMVU_MZyZICbJ158Al4D1f6T4hFPNA2L3nwSHz9',
-    imageAlt: 'Road Accident Analytics Dashboard preview',
+    id: 'banking-fraud',
+    order: '02',
+    dateLabel: 'Dec 2026',
+    title: 'Banking Fraud Analytics — Unified Financial Risk Lakehouse',
+    imageUrl: bankingFraudImg,
+    imageAlt: 'Banking Fraud Analytics Azure Medallion Lakehouse architecture preview',
     imageLeft: false,
-    tags: ['Tableau', 'SQL', 'Data Cleaning'],
+    tags: ['Azure', 'Databricks', 'PySpark', 'Delta Lake', 'Power BI'],
     businessProblem:
-      'Urban transport planners needed to pinpoint high-severity collision corridors and weather/lighting risk factors across 300K+ historical incident records.',
+      'Financial institutions need scalable, governed transaction pipelines to detect fraudulent patterns across high-volume banking feeds without brittle manual staging.',
     keyInsights:
-      'Uncovered that 62% of severe casualties occurred on single-carriageway junctions during peak evening hours, enabling targeted safety signage recommendations.',
+      'Designed an end-to-end Azure Data Engineering lakehouse following the Medallion Architecture (Bronze → Silver → Gold) with automated data quality checks, Delta Lake tables, and Power BI risk reporting.',
     githubUrl:
-      'https://github.com/Mohitsapkal/Road-Accident-Analytics-Dashboard',
+      'https://github.com/Mohitsapkal/Banking-Fraud-Analytics-Data-Engineering',
     metrics: [
-      { label: 'Records Analyzed', value: '300K+' },
-      { label: 'High-Risk Corridor Share', value: '62%' },
-      { label: 'Risk Dimensions', value: '8 Factors' },
+      { label: 'Architecture', value: 'Medallion' },
+      { label: 'Compute Engine', value: 'PySpark' },
+      { label: 'BI Layer', value: 'Power BI' },
     ],
     architectureSummary:
-      'Performed SQL deduplication and categorical standardization across 300,000+ municipal traffic records, then built multi-layered Tableau LOD calculations and spatial corridor heatmaps.',
+      'Orchestrated with Azure Data Factory and ADLS Gen2, processed using Azure Databricks (PySpark) with Auto Loader and Delta Lake quality checks, served via Azure Synapse Analytics, and visualized in Power BI.',
     deliverables: [
-      'Geospatial hotspot map segmented by road class, speed limit, and lighting state',
-      'Time-of-day vs. weather severity matrix using Tableau Level-of-Detail expressions',
-      'Actionable safety intervention brief prioritized by casualty reduction impact',
+      'Azure Data Factory orchestration pipelines & linked services',
+      'Databricks PySpark notebooks implementing Bronze, Silver & Gold layers',
+      'Synapse SQL warehouse scripts and Power BI financial risk dashboard',
     ],
   },
   {
-    id: 'automated-etl',
-    title: 'Automated ETL Pipeline',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDJSnNAw9djJw8o4JFhPK4DBwls6qQyT_j_GthVNrIl8W5oLqP_e-qSXghea0Wr477DCCqviMZE5I8ct0J_QTh_yuoU8vLdVFN1_ojbPVm15UIsEfzDn1h8Gs-9XoUkTsF_3pTq9xxtwCAiWWEI2H3gTy8NrfhoPATB5RyTgbsfvF7w-JawtYBDCnGMUQYSgsah0PMzJXrRLl_SggZSDS_rTGwfcQEzmjf-kNid7kSb2jT4yRqmQk-2vfuLQqg',
-    imageAlt: 'Automated ETL Pipeline architecture preview',
+    id: 'etl-data-quality',
+    order: '03',
+    dateLabel: 'Nov 2026',
+    title: 'ETL Pipeline with Automated Data Quality Framework',
+    imageUrl: etlPipelineImg,
+    imageAlt: 'Production-Grade ETL Pipeline architecture preview',
     imageLeft: true,
-    tags: ['Python', 'PostgreSQL', 'Pandas', 'SQL'],
+    tags: ['Python', 'SQL', 'SQLite', 'Data Quality'],
     businessProblem:
-      'Manual CSV extraction, null-value cleanup, and schema reconciliation caused recurring data delays and human errors before weekly BI refreshes.',
+      'Multi-source e-commerce transaction feeds suffered from schema mismatches, nulls, and inconsistent records that degraded downstream analytics before weekly reporting.',
     keyInsights:
-      'Engineered a modular Python + SQL pipeline with automated schema validation and deduplication, cutting preparation effort by 85% and ensuring 99.4% data integrity.',
-    githubUrl: 'https://github.com/Mohitsapkal/Automated-ETL-Pipeline',
+      'Built a modular, observable Python & SQL ETL pipeline that validates and normalizes incoming feeds, loads into an indexed SQLite warehouse, and runs automated declarative data quality audits on every execution.',
+    githubUrl: 'https://github.com/Mohitsapkal/ETL_pipeline_data_quality',
     metrics: [
-      { label: 'Prep Effort Saved', value: '85%' },
-      { label: 'Data Integrity', value: '99.4%' },
-      { label: 'Refresh Cadence', value: 'Automated' },
+      { label: 'Quality Audit', value: 'Automated' },
+      { label: 'Warehouse', value: 'SQLite' },
+      { label: 'Observability', value: 'Logged' },
     ],
     architectureSummary:
-      'Built an idempotent Extract-Transform-Load workflow using Python Pandas for type coercion and outlier flagging, followed by parameterized PostgreSQL upserts and audit logging.',
+      'Modular Extract-Transform-Load architecture in Python 3.10+ with declarative validation rules, indexed relational warehouse loading, and structured execution logging.',
     deliverables: [
-      'Schema contract validator rejecting malformed upstream columns before load',
-      'Automated null-imputation and composite-key deduplication stage',
-      'PostgreSQL analytical views feeding downstream Power BI & Tableau workbooks',
+      'Multi-source ingestion & normalization pipeline modules',
+      'Declarative data quality framework executed on every run',
+      'Indexed SQLite analytical warehouse with execution audit logs',
+    ],
+  },
+  {
+    id: 'financial-performance',
+    order: '04',
+    dateLabel: 'Nov 2026',
+    title: 'Financial Performance Analytics Dashboard',
+    imageUrl: financialBiImg,
+    imageAlt: 'Financial Performance Analytics Dashboard preview',
+    imageLeft: false,
+    tags: ['Python', 'Pandas', 'MySQL', 'SQL', 'Power BI'],
+    businessProblem:
+      'Raw financial transaction data needed to be modeled into structured relational tables and executive dashboards to track revenue, profitability, and operational performance clearly.',
+    keyInsights:
+      'Transformed raw financial records using Python Pandas and MySQL analytical SQL transformations, feeding a multi-page interactive Microsoft Power BI executive reporting suite.',
+    githubUrl:
+      'https://github.com/Mohitsapkal/Financial_Performance_Dashboard',
+    metrics: [
+      { label: 'Data Prep', value: 'Pandas' },
+      { label: 'Database', value: 'MySQL' },
+      { label: 'Reporting', value: 'Power BI' },
+    ],
+    architectureSummary:
+      'Python and Pandas preprocessing pipeline loading cleaned financial transactions into MySQL, queried with analytical SQL transformations, and visualized across multi-page Power BI executive views.',
+    deliverables: [
+      'Structured relational MySQL schema & analytical SQL scripts',
+      'Python Pandas data cleaning and transformation workflow',
+      'Interactive Microsoft Power BI executive financial dashboard',
     ],
   },
   {
     id: 'aura-ai',
-    title: 'AURA AI',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBTD3ua1-4HshxnX5hh_GCFWw0Hi-l6yQvx-rUQQOd1qYGHBPIGVq8S_DDDc1NSyQuhnBk-vowi2DgK24HrNp7Lqp7hupll_fTqc-mgtLgmdnBZfmBmL0n0mBjNsQoZO3O3d4Fb6Nh4EyLwTvzLCkA_tiEtCE8seLdO793Wxt-ReU9_qy3ZnWfwOCjPcV7s0lQLkLkCBphd73DSFH1sA4l0_V7yZhxR16kjm8LZJ6n_ktJhBu2VH13L',
-    imageAlt: 'AURA AI conversational analytics preview',
-    imageLeft: false,
-    tags: ['Python', 'NLP / LLM', 'SQL', 'Data Viz'],
+    order: '05',
+    dateLabel: 'Nov 2026',
+    title: 'AURA AI — Utility Recommendation Architecture',
+    imageUrl: auraAiImg,
+    imageAlt: 'AURA AI platform interface preview',
+    imageLeft: true,
+    tags: ['Next.js', 'TypeScript', 'Gemini AI', 'Firebase'],
     businessProblem:
-      'Non-technical stakeholders waited days for ad-hoc SQL queries and basic trend summaries from overloaded analytics teams.',
+      'Creators, developers, and businesses struggle to evaluate and assemble the right AI tools across a rapidly expanding landscape of utilities and models.',
     keyInsights:
-      'Built an AI-assisted analytics interface translating plain-English business questions into validated SQL queries and instant visual summaries, accelerating self-serve insights.',
-    githubUrl: 'https://github.com/Mohitsapkal/AURA-AI',
+      'Built AURA AI — an intelligent AI discovery engine, benchmark comparator, and automated pipeline builder powered by Next.js, React, TypeScript, Google Gemini, and Firebase.',
+    githubUrl:
+      'https://github.com/Mohitsapkal/AI-Powered-Utility-Reccomandation-Architecture',
     metrics: [
-      { label: 'Query Turnaround', value: 'Seconds' },
-      { label: 'SQL Validation', value: 'Read-Only' },
-      { label: 'Workflow Mode', value: 'Self-Serve' },
+      { label: 'Frontend', value: 'Next.js' },
+      { label: 'AI Engine', value: 'Gemini AI' },
+      { label: 'Backend', value: 'Firebase' },
     ],
     architectureSummary:
-      'Paired schema-aware prompt grounding with strict read-only SQL syntax validation and automated chart-type selection in Python to turn natural-language questions into verified executive summaries.',
+      'Modern web application built with Next.js, React, and TypeScript integrating Google Gemini for intelligent utility recommendation and Firebase for authentication and cloud persistence.',
     deliverables: [
-      'Natural-language to SQL translator with table/column schema context injection',
-      'Guardrail parser blocking mutating statements and verifying join keys',
-      'Instant visual summary cards paired with transparent underlying SQL inspection',
+      'AI discovery and utility recommendation workflow',
+      'Benchmark comparison view for evaluating AI tools',
+      'Automated pipeline builder with Firebase authentication',
     ],
+  },
+  {
+    id: 'road-accident',
+    order: '06',
+    dateLabel: 'Aug 2026',
+    title: 'Road Accident Analytics Dashboard',
+    imageUrl: roadAccidentImg,
+    imageAlt: 'Road Accident Analytics Dashboard Tableau preview',
+    imageLeft: false,
+    tags: ['Tableau', 'Data Analytics', 'Visualization'],
+    businessProblem:
+      'Road safety analysts needed a centralized view to explore casualty severity, road/weather conditions, vehicle types, and YoY patterns across 660,679 historical accident records.',
+    keyInsights:
+      'Built an interactive Tableau dashboard enabling year-over-year (CY vs PY) comparison of fatal, serious, and slight casualties across road types, lighting, surface conditions, and geography.',
+    githubUrl:
+      'https://github.com/Mohitsapkal/Road-Accident-Dashboard-',
+    metrics: [
+      { label: 'Records Analyzed', value: '660,679' },
+      { label: 'Comparison', value: 'CY vs PY' },
+      { label: 'Tooling', value: 'Tableau' },
+    ],
+    architectureSummary:
+      'Large-scale visual analytics workbook in Tableau built directly over 660,679 accident records with interactive filters for severity, road class, vehicle type, weather, and urban/rural splits.',
+    deliverables: [
+      'Executive CY vs PY casualty & accident KPI summary',
+      'Interactive breakdown by road type, surface, lighting & weather',
+      'Geographic distribution and vehicle-type severity filters',
+    ],
+  },
+];
+
+export const MORE_GITHUB_PROJECTS: SecondaryRepoItem[] = [
+  {
+    id: 'hr-analytics',
+    order: '07',
+    title: 'HR Analytics Dashboard',
+    tool: 'Python',
+    dateLabel: 'Aug 2026',
+    summary: 'Workforce & attrition analytics repository.',
+    githubUrl: 'https://github.com/Mohitsapkal/HR-Analytics-Dashboard',
+  },
+  {
+    id: 'job-salary',
+    order: '08',
+    title: 'Job Salary Dashboard',
+    tool: 'Tableau',
+    dateLabel: 'Aug 2026',
+    summary: 'Data science compensation trends by experience, role, and location.',
+    githubUrl: 'https://github.com/Mohitsapkal/Job-Salary-Dashboard-',
+  },
+  {
+    id: 'superstore-sales',
+    order: '09',
+    title: 'United Superstore Sales',
+    tool: 'Power BI · DAX',
+    dateLabel: 'Jul 2026',
+    summary: 'Interactive retail sales performance BI project with Power Query ETL.',
+    githubUrl: 'https://github.com/Mohitsapkal/United-Superstore-Sales-',
+  },
+  {
+    id: 'hotel-sales',
+    order: '10',
+    title: 'Hotel Sales Analysis',
+    tool: 'Python · Jupyter',
+    dateLabel: 'Feb 2026',
+    summary: 'Exploratory analysis of Indian hotel bookings, pricing, and occupancy.',
+    githubUrl: 'https://github.com/Mohitsapkal/Hotel-Sales-Analysis',
+  },
+  {
+    id: 'brew-coffee',
+    order: '11',
+    title: 'BREW Coffee Sales',
+    tool: 'Excel',
+    dateLabel: 'Feb 2026',
+    summary: 'Interactive Excel dashboard tracking hourly sales, footfall, and product mix.',
+    githubUrl: 'https://github.com/Mohitsapkal/BREW-Coffee-Sales',
   },
 ];
 
